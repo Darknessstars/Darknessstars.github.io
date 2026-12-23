@@ -29,15 +29,30 @@
       <h1>iAccess</h1>
       <p class="case-summary">A better way to connect a business with its customers.</p>
     </header>
-    <img class="case-cover" src="../assets/images/ipayment-cover.png" alt="iAccess portal case study cover">
 
-    <section class="case-section" aria-labelledby="project-title">
-      <h2 id="project-title">The project</h2>
+    <section class="case-section project-overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Project overview</h2>
+      <dl class="project-facts">
+        <div><dt>Client</dt><dd>iPayment Inc.</dd></div>
+        <div><dt>Project type</dt><dd>Web portal</dd></div>
+        <div><dt>My role</dt><dd>User experience designer</dd></div>
+      </dl>
+      <p><strong>Goal:</strong> Give sales and customer service teams better tools to manage customer accounts and support customers.</p>
       <p>iAccess is a web portal that allows store owners to monitor transaction data, gather store analytics, and connect with customer service. The redesign was designed to give sales and customer service teams improved tools to manage customer accounts. The first step was to design a client management tool that gave sales agents the ability to monitor onboarding customers, manage customer accounts, and run reports. Secondarily, while working with clients to resolve issues, customer service teams needed access to additional features for customer support.</p>
     </section>
 
-    <section class="case-section" aria-labelledby="research-title">
-      <h2 id="research-title">Stakeholder and user interviews</h2>
+    <img class="case-cover" src="../assets/images/ipayment-cover.png" alt="iAccess portal case study cover">
+    <nav class="phase-nav" aria-label="Case study phases">
+      <a href="#discover">Discover</a>
+      <a href="#define">Define</a>
+      <a href="#develop">Develop</a>
+      <a href="#deliver">Deliver</a>
+    </nav>
+
+    <section id="discover" class="case-section phase" aria-labelledby="discover-title">
+      <p class="phase-label">Discover</p>
+      <h2 id="discover-title">Research and understand the problem</h2>
+      <h3>Stakeholder and user interviews</h3>
       <p>The start of any successful project should focus on conducting a series of stakeholder and user interviews. Through these interviews I obtained a clear understanding of the problem the project was attempting to solve.</p>
       <div class="discovery-grid">
         <div>
@@ -57,51 +72,58 @@
           </ul>
         </div>
       </div>
-    </section>
-
-    <section class="case-section" aria-labelledby="audit-title">
-      <h2 id="audit-title">Content audit</h2>
+      <h3>Content audit and workflow mapping</h3>
       <p>It was a crucial first step to have an understanding of the product’s current structure. While the process may be tedious, it is necessary to assess the level of changes needed to improve the information architecture and the product’s functionality.</p>
-      <h2>Mapping the workflow</h2>
       <p>These flow diagrams depict how the user would journey through various touch points in the experience. These include adding and removing users, managing user access, updating user information, and adding users to other merchant accounts.</p>
       <p>The analysis of the current system allowed me to understand the user’s workflow. This information is very important when targeting testing scenarios.</p>
+      <figure class="content-figure">
+        <img src="../assets/images/ipayment-flow.png" alt="Persona profile for a convenience-store owner">
+        <figcaption>Persona profile: store owner research</figcaption>
+      </figure>
     </section>
 
-    <section class="case-section" aria-labelledby="communication-title">
-      <h2 id="communication-title">Design for seamless communication</h2>
-      <p>Customer service and sales teams wanted an innovative experience when walking customers through the different processes. After discussing the needs of the teams, we identified that they needed a way to see exactly what the customers were seeing. So we designed an impersonate mode for them.</p>
-      <h2>Navigation experience</h2>
-      <p>These UI screens explain how the main navigation can respond to different user types. Since iAccess can be used to help customers, the navigation needed to be flexible to allow sales and customer service users to move quickly around the site. With the current technical constraints of the iAccess system, adding these steps ensured the best experience.</p>
-    </section>
-
-    <section class="case-section" aria-labelledby="sales-title">
-      <h2 id="sales-title">Design for sales teams</h2>
-      <p>iAccess can be more than a customer service portal. These flows show how a sales agent can manage different aspects of their sales organization. Sales managers can see a snapshot of their organization, manage users, and run reports.</p>
-      <h2>Sales reporting</h2>
-      <p>The reporting section of iAccess is where users can run, edit, or create reports. Users were looking for a simple reporting tool that would help with their daily repetitive tasks. Providing this simple tool greatly helped the sales team save time and lessen user errors.</p>
-    </section>
-
-    <section class="case-section" aria-labelledby="impact-title">
-      <h2 id="impact-title">The impact</h2>
-      <p>After my involvement on the project, the team continued to evolve and polish the UI design, as well as the interaction between customer service and customers. Although I was not part of this process, it was great to see most of my work brought to life. The redesign did have a positive impact on the speed of use. However, it has taken longer than expected to train individuals due to the nature of change and adaptation.</p>
-    </section>
-
-    <section class="case-section" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">Selected screens</h2>
-      <div class="gallery-grid">
-        <figure>
-          <img src="../assets/images/ipayment-portal.png" alt="iAccess portal interface">
-          <figcaption>iAccess portal interface</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/images/ipayment-flow.png" alt="iAccess user workflow diagram">
-          <figcaption>User workflow mapping</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/images/ipayment-reporting.png" alt="iAccess sales reporting screen">
-          <figcaption>Sales reporting</figcaption>
-        </figure>
+    <section id="define" class="case-section phase" aria-labelledby="define-title">
+      <p class="phase-label">Define</p>
+      <h2 id="define-title">Define the problem and requirements</h2>
+      <div class="problem-statement">
+        <h3>Problem statement</h3>
+        <p>Sales and customer service teams needed a shared, easier-to-use system to manage customer accounts, understand the customer pipeline, and support customers without confusing language or processes.</p>
       </div>
+      <h3>Design requirements</h3>
+      <ul>
+        <li>A shared system for sales and customer service teams.</li>
+        <li>Visibility into the customer pipeline and card-reader approval process.</li>
+        <li>Clearer language and navigation for customers.</li>
+        <li>A simple reporting tool for repetitive sales tasks.</li>
+      </ul>
+    </section>
+
+    <section id="develop" class="case-section phase" aria-labelledby="develop-title">
+      <p class="phase-label">Develop</p>
+      <h2 id="develop-title">Develop the solution</h2>
+      <h3>Design for seamless communication</h3>
+      <p>Customer service and sales teams wanted an innovative experience when walking customers through the different processes. After discussing the needs of the teams, we identified that they needed a way to see exactly what the customers were seeing. So we designed an impersonate mode for them.</p>
+      <h3>Navigation experience</h3>
+      <p>These UI screens explain how the main navigation can respond to different user types. Since iAccess can be used to help customers, the navigation needed to be flexible to allow sales and customer service users to move quickly around the site. With the current technical constraints of the iAccess system, adding these steps ensured the best experience.</p>
+      <figure class="content-figure">
+        <img src="../assets/images/ipayment-portal.png" alt="iAccess portal interface">
+        <figcaption>iAccess portal interface</figcaption>
+      </figure>
+      <h3>Design for sales teams</h3>
+      <p>iAccess can be more than a customer service portal. These flows show how a sales agent can manage different aspects of their sales organization. Sales managers can see a snapshot of their organization, manage users, and run reports.</p>
+    </section>
+
+    <section id="deliver" class="case-section phase" aria-labelledby="deliver-title">
+      <p class="phase-label">Deliver</p>
+      <h2 id="deliver-title">Deliver the final experience</h2>
+      <h3>Sales reporting</h3>
+      <p>The reporting section of iAccess is where users can run, edit, or create reports. Users were looking for a simple reporting tool that would help with their daily repetitive tasks. Providing this simple tool greatly helped the sales team save time and lessen user errors.</p>
+      <figure class="content-figure">
+        <img src="../assets/images/ipayment-reporting.png" alt="iAccess report editor with filters and transaction results">
+        <figcaption>iAccess report editor</figcaption>
+      </figure>
+      <h3>The impact</h3>
+      <p>After my involvement on the project, the team continued to evolve and polish the UI design, as well as the interaction between customer service and customers. Although I was not part of this process, it was great to see most of my work brought to life. The redesign did have a positive impact on the speed of use. However, it has taken longer than expected to train individuals due to the nature of change and adaptation.</p>
     </section>
 
     <nav class="next-project" aria-label="Case study navigation">
