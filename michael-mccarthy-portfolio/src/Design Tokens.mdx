@@ -1,0 +1,128 @@
+# Design Tokens
+
+<div style={{ color: 'var(--muted-foreground)', maxWidth: '640px', marginBottom: '2rem' }}>
+  <strong>Quiet Ink</strong> — the visual identity of mikedmccarthy.com, specified in
+  <code> DESIGN.md</code> at the repository root. Near-black ink on warm-white paper, sage-gray
+  neutrals, no saturated accent. Every value below is read live from <code>src/index.css</code>,
+  so this page always reflects the running design.
+</div>
+
+## Color
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '12px' }}>
+
+  {[
+    ['--primary', '#191D21', 'Ink: headings, body, primary buttons'],
+    ['--primary-foreground', '#FFFFFF', 'Paper: canvas, inverted button text'],
+    ['--muted-foreground', '#4B5055', 'Secondary text, nav links, eyebrows (~8:1 on paper)'],
+    ['--muted', '#F7F8F7', 'Card and shell surfaces'],
+    ['--secondary / --accent', '#F3F4F3', 'Hover chips, ghost fills'],
+    ['--border / --input', '#E7E8E7', 'Hairlines, card outlines'],
+    ['--ring', '#787D81', 'Focus-visible only — never text'],
+    ['--destructive', '#B42318', 'Errors only'],
+  ].map(([token, hex, use]) => (
+    <div key={token} style={{ border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden' }}>
+      <div style={{ height: '56px', background: `var(${token.split(' / ')[0]})`, borderBottom: '1px solid var(--border)' }} />
+      <div style={{ padding: '10px 12px', fontSize: '12px' }}>
+        <code style={{ fontWeight: 600 }}>{token}</code>
+        <div style={{ color: 'var(--muted-foreground)', margin: '2px 0 6px' }}>{hex}</div>
+        <div style={{ color: 'var(--muted-foreground)' }}>{use}</div>
+      </div>
+    </div>
+  ))}
+
+</div>
+
+Gradient shells (hero, contact) layer
+`radial-gradient(at 50% 110%, var(--tint-sage) 0%, transparent 58%)` over
+`linear-gradient(160deg, var(--tint-mist) 0%, #FFF 68%)`. The sage hero period is
+`var(--hero-period)` — the single decorative color moment.
+
+## Type
+
+Manrope 400/500/600/700 (Google Fonts; fallback `"Segoe UI", Arial, sans-serif`).
+Display sizes are fluid — the samples below are capped like the site's `clamp()` maxima;
+the token file lists every clamp. Weight 700 is reserved for uppercase micro-labels.
+
+<div style={{ display: 'grid', gap: '1.5rem', marginTop: '1rem' }}>
+
+  <div>
+    <div style={{ fontSize: 'clamp(2.5rem, 6vw, 5.5rem)', fontWeight: 600, lineHeight: 0.98, letterSpacing: '-0.09em' }}>
+      Clear, useful, human<span style={{ color: 'var(--hero-period)' }}>.</span>
+    </div>
+    <code style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>h1 — 600, max 8.25rem, lh 0.98, tracking -0.09em · note the hero period</code>
+  </div>
+
+  <div>
+    <div style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', fontWeight: 600, lineHeight: 1.02, letterSpacing: '-0.075em' }}>
+      Work that makes complex experiences clearer
+    </div>
+    <code style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>h2 — 600, max 5rem, lh 1.02, tracking -0.075em</code>
+  </div>
+
+  <div>
+    <div style={{ fontSize: 'clamp(1.3rem, 3vw, 2.15rem)', fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.04em', maxWidth: '640px' }}>
+      I make complex experiences feel clear, useful, and human.
+    </div>
+    <code style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>hero-lead — 500, max 2.15rem, lh 1.3, tracking -0.04em</code>
+  </div>
+
+  <div>
+    <div style={{ fontSize: 'clamp(1.45rem, 2.8vw, 2rem)', fontWeight: 600, letterSpacing: '-0.055em' }}>
+      Cydcor Recruiting Manager
+    </div>
+    <code style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>card-title — 600, max 2rem, tracking -0.055em</code>
+  </div>
+
+  <div>
+    <div style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted-foreground)' }}>
+      Selected projects
+    </div>
+    <code style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>eyebrow — 700, 11px, +0.15em, uppercase · opens every section</code>
+  </div>
+
+  <div style={{ maxWidth: '560px' }}>
+    <div style={{ fontSize: '16px', lineHeight: 1.5 }}>
+      Body copy stays at 16px/1.5 in ink. Lead paragraphs may reach 19px in muted-foreground —
+      never lighter, never tracked tighter than -0.04em.
+    </div>
+    <code style={{ fontSize: '12px', color: 'var(--muted-foreground)' }}>body-md / body-lg</code>
+  </div>
+
+</div>
+
+## Shape & depth
+
+<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '12px', margin: '1rem 0 1.5rem' }}>
+
+  {[
+    ['full · 9999px', '9999px', 'buttons, badges, arrows'],
+    ['card · 17px', '17px', 'cards, image plates'],
+    ['lg · 16px', '16px', 'floating header'],
+    ['md · 12px', '12px', 'base --radius'],
+    ['sm · 8px', '8px', 'skip link, small chrome'],
+    ['shell · 56px', '56px', 'hero/contact panels'],
+  ].map(([name, r, use]) => (
+    <div key={name} style={{ border: '1px solid var(--border)', borderRadius: r === '9999px' ? '9999px' : r, background: 'var(--muted)', padding: '18px 12px', textAlign: 'center' }}>
+      <div style={{ fontSize: '12px', fontWeight: 600 }}>{name}</div>
+      <div style={{ fontSize: '11px', color: 'var(--muted-foreground)', marginTop: '4px' }}>{use}</div>
+    </div>
+  ))}
+
+</div>
+
+Elevation is a whisper: cards have no shadow — hover raises a
+`color-mix(in oklab, foreground 22%)` ring (180ms). Only the sticky header carries
+real depth (`blur(16px)` glass, `0 8px 32px rgba(25,29,33,0.06)`).
+
+## Layout rhythm
+
+- Content column max **1240px**; floating header spans `min(1440px, 100% - 40px)`.
+- Sections breathe `clamp(5.5rem, 11vw, 10rem)` vertically.
+- Section pattern: eyebrow → h2 baseline-aligned row, `margin-bottom: 3rem`, collapses to a column on mobile.
+
+## Components
+
+See the **Components / ui** section for live stories of `button`, `badge`, `card`,
+`field`, `input`, `label`, `select`, `separator`, `table`, and `tabs` — each maps to
+the `button-primary`, `badge`, `project-card`, … entries in `DESIGN.md`.

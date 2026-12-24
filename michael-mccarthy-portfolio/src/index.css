@@ -1,3 +1,29 @@
+/*
+   Quiet Ink — the visual identity of mikedmccarthy.com.
+   Normative spec: DESIGN.md (project root, Google design.md format).
+   Exports: tailwind.theme.json · tokens.json (W3C DTCG).
+   Storybook renders this file live (.storybook/preview.tsx imports it;
+   the "Design Tokens" docs page reads these variables at runtime).
+
+   Token mapping (DESIGN.md → here):
+     colors.*                       → :root custom properties below, 1:1 by name
+                                     (colors.primary → --primary, etc.)
+     colors.tint-sage/-mist,
+     colors.hero-period             → --tint-sage / --tint-mist / --hero-period
+     colors.header-surface          → literal rgb(255 255 255 / 90%) on .site-header
+     rounded.card (17px)            → --radius-xl = calc(--radius * 1.4)
+     rounded.lg (16px)              → literal 1rem on .site-header
+     rounded.shell                  → --radius-3xl; hero cap: clamp(1.75rem,5vw,3.5rem)
+     typography.h1                  → .hero h1 / .case-hero h1 (-0.09em, cap 8.25rem)
+     typography.h2                  → .section-heading h2 (-0.075em, cap 5rem)
+     typography.hero-lead           → .hero-copy
+     typography.card-title          → .project-card-header [data-slot=card-title]
+     typography.label-eyebrow       → .eyebrow · label-badge → badge rules
+     spacing.section-y              → .work-section padding-block clamp(5.5rem,11vw,10rem)
+
+   If you change a value here, change DESIGN.md in the same commit and re-lint:
+     npx -y -p @google/design.md designmd lint DESIGN.md
+*/
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -50,6 +76,7 @@
 :root {
   font-family: var(--font-sans);
   color-scheme: light;
+  /* shadcn theme vars — map 1:1 to DESIGN.md colors.* by name (see header block). */
   --background: #ffffff;
   --foreground: #191d21;
   --card: #ffffff;
@@ -74,6 +101,11 @@
   --chart-4: #aaadae;
   --chart-5: #d3d5d4;
   --radius: 0.75rem;
+  /* DESIGN.md colors.tint-sage / colors.tint-mist / colors.hero-period —
+     used by the hero/contact gradient shells and the hero headline dot. */
+  --tint-sage: #e8ebe8;
+  --tint-mist: #f8f9f8;
+  --hero-period: #8d9690;
   --sidebar: #f7f8f7;
   --sidebar-foreground: #191d21;
   --sidebar-primary: #191d21;
@@ -228,8 +260,8 @@
   overflow: hidden;
   border-radius: clamp(1.75rem, 5vw, 3.5rem);
   background:
-    radial-gradient(ellipse at 50% 110%, #e8ebe8 0%, transparent 58%),
-    linear-gradient(160deg, #f8f9f8 0%, #ffffff 68%);
+    radial-gradient(ellipse at 50% 110%, var(--tint-sage) 0%, transparent 58%),
+    linear-gradient(160deg, var(--tint-mist) 0%, #ffffff 68%);
   text-align: center;
 }
 
@@ -258,7 +290,7 @@
 }
 
 .hero-period {
-  color: #8d9690;
+  color: var(--hero-period);
 }
 
 .hero-copy {
@@ -540,8 +572,8 @@
   padding: clamp(2rem, 7vw, 6rem) 1.25rem;
   border-radius: var(--radius-3xl);
   background:
-    radial-gradient(ellipse at 50% 120%, #e8ebe8 0%, transparent 60%),
-    linear-gradient(160deg, #f8f9f8 0%, #ffffff 74%);
+    radial-gradient(ellipse at 50% 120%, var(--tint-sage) 0%, transparent 60%),
+    linear-gradient(160deg, var(--tint-mist) 0%, #ffffff 74%);
   text-align: center;
 }
 
