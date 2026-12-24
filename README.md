@@ -1,31 +1,24 @@
 # Michael McCarthy Portfolio
 
-A static portfolio site for GitHub Pages. The original Cargo content and images have been migrated into local HTML, CSS, and image assets.
+The portfolio is a React, TypeScript, and Vite application using the shadcn/ui
+Nova design system. Its source lives in `michael-mccarthy-portfolio/`.
 
-## Local preview
-
-Open `index.html` in a browser, or run a local server from this directory:
+## Local development
 
 ```bash
-python -m http.server 8000
+cd michael-mccarthy-portfolio
+npm ci
+npm run dev
 ```
 
-Then visit `http://localhost:8000`.
+Run `npm run build` and `npm run lint` from the application directory to
+validate changes.
 
 ## GitHub Pages
 
-- Repository: `Darknessstars/Darknessstars.github.io`
-- Branch: `main`
-- Publish source: `main` / `/ (root)`
-- Site URL: `https://darknessstars.github.io/`
+The `Deploy portfolio` workflow builds the Vite app and deploys its `dist/`
+artifact to GitHub Pages. In repository settings, set **Pages → Build and
+deployment → Source** to **GitHub Actions**.
 
-The `.nojekyll` file is included so GitHub Pages serves the static files directly.
-
-## Structure
-
-- `index.html` — homepage and selected work
-- `work/` — three case-study pages
-- `assets/css/` — shared styles
-- `assets/images/` — local portfolio images
-
-No performance metrics were added during the migration. Minor copy edits were made for readability.
+The previous static site files remain in the repository, but the workflow
+publishes the React build instead.
