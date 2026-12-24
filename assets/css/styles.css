@@ -155,6 +155,7 @@ h3 { margin: 0; font-size: 1.5rem; }
   transition: transform 0.5s ease;
 }
 .project-card-link:hover img { transform: scale(1.025); }
+.project-card-link img.thumbnail-contain { object-fit: contain; background: #ffffff; }
 .card-body { padding: 24px 0 0; }
 .card-category {
   margin: 0 0 8px;
