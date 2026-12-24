@@ -1,0 +1,257 @@
+---
+version: alpha
+name: Quiet Ink
+description: Near-monochrome editorial portfolio — tight Manrope display type, soft sage-tinted neutrals, pill actions, and deep rounded surface shells.
+colors:
+  primary: "#191D21"
+  primary-foreground: "#FFFFFF"
+  secondary: "#F3F4F3"
+  muted: "#F7F8F7"
+  muted-foreground: "#4B5055"
+  border: "#E7E8E7"
+  ring: "#787D81"
+  destructive: "#B42318"
+  tint-sage: "#E8EBE8"
+  tint-mist: "#F8F9F8"
+  hero-period: "#8D9690"
+  header-surface: "rgba(255, 255, 255, 0.9)"
+typography:
+  h1:
+    fontFamily: Manrope
+    fontSize: 132px
+    fontWeight: 600
+    lineHeight: 0.98
+    letterSpacing: "-0.09em"
+  h2:
+    fontFamily: Manrope
+    fontSize: 80px
+    fontWeight: 600
+    lineHeight: 1.02
+    letterSpacing: "-0.075em"
+  h3-contact:
+    fontFamily: Manrope
+    fontSize: 120px
+    fontWeight: 600
+    lineHeight: 0.99
+    letterSpacing: "-0.09em"
+  hero-lead:
+    fontFamily: Manrope
+    fontSize: 34px
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "-0.04em"
+  card-title:
+    fontFamily: Manrope
+    fontSize: 32px
+    fontWeight: 600
+    letterSpacing: "-0.055em"
+  body-lg:
+    fontFamily: Manrope
+    fontSize: 19px
+    fontWeight: 400
+    lineHeight: 1.6
+  body-md:
+    fontFamily: Manrope
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.5
+  body-sm:
+    fontFamily: Manrope
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.5
+  label-eyebrow:
+    fontFamily: Manrope
+    fontSize: 11px
+    fontWeight: 700
+    letterSpacing: "0.15em"
+  label-badge:
+    fontFamily: Manrope
+    fontSize: 11px
+    fontWeight: 700
+    letterSpacing: "0.12em"
+  nav-link:
+    fontFamily: Manrope
+    fontSize: 14px
+    fontWeight: 600
+  button-label:
+    fontFamily: Manrope
+    fontSize: 14px
+    fontWeight: 500
+rounded:
+  sm: 8px
+  md: 12px
+  lg: 16px
+  card: 17px
+  shell: 56px
+  full: 9999px
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 16px
+  lg: 24px
+  xl: 48px
+  section-y: 160px
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    typography: "{typography.button-label}"
+    rounded: "{rounded.full}"
+    height: 36px
+    padding: "0 12px"
+  button-secondary:
+    backgroundColor: "{colors.primary-foreground}"
+    textColor: "{colors.primary}"
+    typography: "{typography.button-label}"
+    rounded: "{rounded.full}"
+    height: 36px
+    padding: "0 10px"
+  eyebrow-label:
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.label-eyebrow}"
+  badge:
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.label-badge}"
+    backgroundColor: "{colors.primary-foreground}"
+    rounded: "{rounded.full}"
+    padding: "0.45rem 0.8rem"
+  project-card:
+    backgroundColor: "{colors.primary-foreground}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.card}"
+    padding: "0"
+  project-card-media:
+    backgroundColor: "{colors.muted}"
+    rounded: "{rounded.card}"
+  project-arrow-button:
+    backgroundColor: "{colors.primary-foreground}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.full}"
+    size: 44px
+  project-arrow-button-hover:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+  surface-shell:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.shell}"
+    padding: "80px"
+  nav-link:
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.nav-link}"
+  skip-link:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    rounded: "{rounded.sm}"
+    padding: "12px 16px"
+  site-header:
+    backgroundColor: "{colors.header-surface}"
+    textColor: "{colors.primary}"
+    rounded: "{rounded.lg}"
+  hero-period:
+    textColor: "{colors.hero-period}"
+    typography: "{typography.h1}"
+---
+
+## Overview
+
+Quiet Ink is the visual identity of mikedmccarthy.com: a UX-designer portfolio
+that lets typography and whitespace carry the page. The palette is near-black
+ink on warm-white paper with sage-gray neutrals — no saturated accent color
+anywhere except errors. The expressive side comes entirely from type: huge
+Manrope headings set at extreme negative tracking (-0.09em), and from soft,
+deeply rounded "surface shells" that hold the hero, About, and Contact zones.
+
+Every large type size is fluid via CSS `clamp()`; the `typography` tokens above
+are the desktop maxima. Reference clamps:
+
+- Hero `h1`: `clamp(3rem, 7vw, 8.25rem)` (mobile: `clamp(2.8rem, 13vw, 5.2rem)`)
+- Section `h2`: `clamp(2.4rem, 5.5vw, 5rem)`
+- Contact `h2`: `clamp(3rem, 8.6vw, 7.5rem)` (mobile: `clamp(2.8rem, 12vw, 5rem)`)
+- Hero lead: `clamp(1.3rem, 2.8vw, 2.15rem)`
+- Card title: `clamp(1.45rem, 2.8vw, 2rem)`
+- About body: `clamp(1rem, 1.7vw, 1.22rem)`
+
+## Colors
+
+There is no brand accent. Interaction color is the ink itself; surfaces are
+barely-tinted grays so cards read as "paper stacked on paper".
+
+- **Primary (#191D21):** Near-black ink. Headings, body text, primary buttons, focus of all attention.
+- **Primary foreground (#FFFFFF):** White — the page canvas and inverted button text.
+- **Muted foreground (#4B5055):** The only secondary text color: eyebrows, lead paragraphs, nav links, badges.
+- **Muted (#F7F8F7):** Card and large-shell surface fill; also the background plate behind project images.
+- **Secondary / Accent (#F3F4F3):** Slightly deeper neutral for hover chips and ghost fills.
+- **Border (#E7E8E7):** Hairline borders and card outlines. Border color is set even where width is 0 (Tailwind base).
+- **Ring (#787D81):** Focus-visible ring only — never body text.
+- **Tint sage (#E8EBE8) / Tint mist (#F8F9F8):** Gradient stops for hero/contact shells: `radial-gradient(at 50% 110%, #E8EBE8 0%, transparent 58%)` over `linear-gradient(160deg, #F8F9F8 0%, #FFF 68%)`.
+- **Hero period (#8D9690):** The sage-gray dot at the end of the hero headline — the single decorative color moment.
+- **Destructive (#B42318):** Errors only.
+
+Ink on white is ~16:1 and muted-foreground on white is ~8:1, so all text
+combinations clear WCAG AAA; the palette was verified with the DESIGN.md linter.
+
+## Typography
+
+Manrope (400/500/600/700) via Google Fonts for everything, including numerals
+(badges use `font-variant-numeric: tabular-nums`). Fallback stack:
+`"Manrope", "Segoe UI", Arial, sans-serif`.
+
+- Display type is weight 600 (not 700) at tight negative tracking; 700 is reserved for small uppercase labels.
+- Eyebrows and badges are uppercase, wide-tracked (+0.12em to +0.15em) — they are the typographic counterweight to the tight display sizes.
+- The hero headline may break mid-word (`word-break: break-word`) and ends with a `hero-period` span; the size drop between line one and two is intentional.
+- Body copy stays at 16px/1.5; lead paragraphs may go to 19px in muted-foreground. Never set body copy in negative tracking below -0.04em.
+
+## Layout
+
+- Content column: `max-width: 1240px`, centered, page gutters via `width: min(1440px, 100% - 40px)` for the floating header (mobile: `100% - 24px`).
+- Sections are vertical-rhythm driven: `padding-block: clamp(5.5rem, 11vw, 10rem)`. Contact section uses `clamp(5rem, 10vw, 9rem)`.
+- Section header pattern: eyebrow above an `h2`, flex row aligned to baseline (`justify-content: space-between`), `margin-bottom: 3rem`; collapses to column below the desktop breakpoint.
+- Work grid: project cards in a responsive grid, gap `1rem`–`2rem`; card text zone uses `1rem` horizontal padding (`header 1.15rem 1rem 0.25rem`, `content 0 1rem 1rem`, `footer 0.75rem 1rem`).
+- About and Contact are full-bleed "shells": rounded `--radius-3xl` panels filled with `muted` (About) or the hero gradient (Contact), inner padding `clamp(2rem, 6vw, 5rem)`.
+- Stats row inside About is a 3-column card grid; collapses to 1 column on mobile.
+
+## Elevation & Depth
+
+Elevation is whisper-quiet. Cards have no drop shadow — hover raises a ring:
+`box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 22%, transparent)`
+with a 180ms ease. The sticky header is the only real shadow surface:
+`backdrop-filter: blur(16px)`, `rgba(255,255,255,0.9)` fill, `0 8px 32px rgba(25,29,33,0.06)`.
+Hero and Contact shells carry faint 1px orbit circles
+(`border: 1px solid rgba(25,29,33,0.04)`, 50% width) bleeding off-edge for depth
+without shadow. Motion: image zoom `scale(1.035)` over 500ms
+`cubic-bezier(.2,.7,.2,1)`; card arrows translate 2px up-right on hover.
+
+## Shapes
+
+The base radius is `0.75rem` (Tailwind `--radius`), and derived scales come from
+it: `md` = ×0.8 (12px), `card` = ×1.4 (17px, cards and image plates), and shell
+panels use the `--radius-3xl` tier, hero up to `clamp(1.75rem, 5vw, 3.5rem)`.
+Anything that is a control (buttons, badges, arrows) is a true pill/circle
+(`9999px`). Sharp corners appear only inside project screenshots.
+
+## Components
+
+`button-primary` is the single high-emphasis action per view ("Explore selected
+work", "Say hello"); `button-secondary` (white fill, 1px `border`, ink text)
+sits beside it for secondary outlets like LinkedIn. Both are pills, h-9,
+14px/500 labels.
+
+`eyebrow-label` opens every section ("Selected projects", "A little about me")
+and never appears without a following heading. `project-card` is a link-wrapped
+Card: image plate (aspect ratio 1.45, top corners rounded `card`, muted
+backdrop), then badge → title → description in `project-card-header`, a circular
+`project-arrow-button` pinned bottom-right of the image plate that inverts to
+ink on card hover. `surface-shell` names the rounded panel used by About and
+Contact; it is a container, not a card — no border, no hover state.
+
+## Do's and Don'ts
+
+- Do keep the palette monochrome; interaction is signaled by ink and shape, never by hue.
+- Do use `clamp()` for every display size and keep the desktop maxima in this file as ceilings.
+- Do reserve weight 700 for uppercase micro-labels and weight 600 for display type.
+- Don't add drop shadows to content cards; use the hover ring.
+- Don't introduce saturated accent colors, gradient text, or glass panels beyond the sticky header.
+- Don't round buttons with anything less than `full`, and don't round hero/contact shells below 28px.
+- Don't set body text smaller than 14px or lighter than `muted-foreground` (#4B5055).
