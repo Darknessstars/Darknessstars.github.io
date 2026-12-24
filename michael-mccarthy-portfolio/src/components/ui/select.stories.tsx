@@ -23,7 +23,7 @@ export default meta;
 export const Default = meta.story({
   render: () => (
     <Select items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}>
-      <SelectTrigger className="w-48">
+      <SelectTrigger aria-label="Fruit" className="w-48">
         <SelectValue placeholder="Pick a fruit" />
       </SelectTrigger>
       <SelectContent>
@@ -48,7 +48,7 @@ export const Grouped = meta.story({
         phone: 'Phone support',
       }}
     >
-      <SelectTrigger className="w-48">
+      <SelectTrigger aria-label="Support plan" className="w-48">
         <SelectValue placeholder="Choose a plan" />
       </SelectTrigger>
       <SelectContent>
@@ -74,7 +74,7 @@ export const Small = meta.story({
       defaultValue="banana"
       items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}
     >
-      <SelectTrigger size="sm" className="w-44">
+      <SelectTrigger aria-label="Fruit" size="sm" className="w-44">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -95,7 +95,7 @@ export const Disabled = meta.story({
       disabled
       items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}
     >
-      <SelectTrigger className="w-48">
+      <SelectTrigger aria-label="Fruit" className="w-48">
         <SelectValue placeholder="Pick a fruit" />
       </SelectTrigger>
       <SelectContent>
@@ -112,7 +112,7 @@ export const Disabled = meta.story({
 export const SelectsItem = meta.story({
   render: () => (
     <Select items={{ apple: 'Apple', banana: 'Banana', cherry: 'Cherry' }}>
-      <SelectTrigger className="w-48">
+      <SelectTrigger aria-label="Fruit" className="w-48">
         <SelectValue placeholder="Pick a fruit" />
       </SelectTrigger>
       <SelectContent>
