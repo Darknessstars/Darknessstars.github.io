@@ -25,3 +25,6 @@ metadata live in `src/data/projects.ts`; original project images are in
 The repository-root GitHub Actions workflow builds this app and deploys its
 `dist/` output to GitHub Pages. Set the repository's Pages source to
 **GitHub Actions** to enable deployment.
+
+The production build copies `index.html` to `404.html` so direct requests to
+case-study routes work with GitHub Pages' static hosting.
