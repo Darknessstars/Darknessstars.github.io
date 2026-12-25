@@ -35,8 +35,53 @@
 
 Gradient shells (hero, contact) layer
 `radial-gradient(at 50% 110%, var(--tint-sage) 0%, transparent 58%)` over
-`linear-gradient(160deg, var(--tint-mist) 0%, #FFF 68%)`. The sage hero period is
+`linear-gradient(160deg, var(--tint-mist) 0%, var(--background) 68%)`. The sage hero period is
 `var(--hero-period)` — the single decorative color moment.
+
+## Dark theme
+
+Quiet Ink inverted within its own hue family — same structure, roles swapped.
+Defined once as a `.dark` variable block in `index.css`; the production site
+stays light-only by choice, this theme is exercised by the theme switcher
+above (and by the scoped container below — it is real `.dark`, live values).
+
+<div className="dark" style={{ background: 'var(--background)', color: 'var(--foreground)', borderRadius: '16px', padding: '24px', marginTop: '1rem', border: '1px solid var(--border)' }}>
+
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '12px' }}>
+
+  {[
+    ['--primary', '#F2F4F3', 'Light fill: primary buttons (ink on it)'],
+    ['--foreground', '#F2F4F3', 'Text on deep ink (16.9:1)'],
+    ['--muted-foreground', '#9AA1A5', 'Secondary text (≥6.4:1 on all surfaces)'],
+    ['--card', '#161A1D', 'Cards, popovers'],
+    ['--muted', '#1A1E21', 'Muted shells'],
+    ['--secondary / --accent', '#212629', 'Hover chips, ghost fills'],
+    ['--border / --input', '#2B3135', 'Hairlines'],
+    ['--destructive', '#E8756B', 'Errors only (≥6:1)'],
+  ].map(([token, hex, use]) => (
+    <div key={token} style={{ border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden' }}>
+      <div style={{ height: '56px', background: `var(${token.split(' / ')[0]})`, borderBottom: '1px solid var(--border)' }} />
+      <div style={{ padding: '10px 12px', fontSize: '12px' }}>
+        <code style={{ fontWeight: 600 }}>{token}</code>
+        <div style={{ color: 'var(--muted-foreground)', margin: '2px 0 6px' }}>{hex}</div>
+        <div style={{ color: 'var(--muted-foreground)' }}>{use}</div>
+      </div>
+    </div>
+  ))}
+
+  </div>
+
+  <div style={{ marginTop: '1.5rem', display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+    <button type="button" style={{ borderRadius: '9999px', background: 'var(--primary)', color: 'var(--primary-foreground)', fontWeight: 600, fontSize: '15px', padding: '12px 24px', border: 'none' }}>Primary action</button>
+    <button type="button" style={{ borderRadius: '9999px', background: 'transparent', color: 'var(--foreground)', fontWeight: 600, fontSize: '15px', padding: '12px 24px', border: '1px solid var(--border)' }}>Secondary</button>
+    <span style={{ fontSize: '14px', color: 'var(--muted-foreground)' }}>muted text · focus ring uses --ring #8B9296 only</span>
+  </div>
+
+  <div style={{ marginTop: '1rem', fontSize: 'clamp(1.5rem, 4vw, 2.5rem)', fontWeight: 600, lineHeight: 1.02, letterSpacing: '-0.075em' }}>
+    Dark paper, same voice<span style={{ color: 'var(--hero-period)' }}>.</span>
+  </div>
+
+</div>
 
 ## Type
 

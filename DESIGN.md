@@ -15,6 +15,21 @@ colors:
   tint-mist: "#F8F9F8"
   hero-period: "#8D9690"
   header-surface: "rgba(255, 255, 255, 0.9)"
+  # Dark theme (see Colors → Dark theme). Consumed via the `.dark` var
+  # block in src/index.css, not by light-mode components — orphan warnings
+  # for these keys are expected.
+  dark-background: "#101315"
+  dark-foreground: "#F2F4F3"
+  dark-card: "#161A1D"
+  dark-muted: "#1A1E21"
+  dark-secondary: "#212629"
+  dark-muted-foreground: "#9AA1A5"
+  dark-border: "#2B3135"
+  dark-ring: "#8B9296"
+  dark-destructive: "#E8756B"
+  dark-tint-sage: "#1D241F"
+  dark-tint-mist: "#14171A"
+  dark-hero-period: "#7D877F"
 typography:
   h1:
     fontFamily: Manrope
@@ -191,6 +206,38 @@ barely-tinted grays so cards read as "paper stacked on paper".
 
 Ink on white is ~16:1 and muted-foreground on white is ~8:1, so all text
 combinations clear WCAG AAA; the palette was verified with the DESIGN.md linter.
+
+### Dark theme
+
+Quiet Ink inverted within its own hue family — the same near-monochrome
+structure, just with the roles swapped: the paper becomes deep cool-neutral
+ink and the ink becomes warm-white light. One action color, sage as the only
+chromatic whisper, same rules.
+
+| Light → token | Dark |
+|---|---|
+| background #FFFFFF | `dark-background` #101315 |
+| card / popover #FFFFFF | `dark-card` #161A1D |
+| muted #F7F8F7 | `dark-muted` #1A1E21 |
+| secondary / accent #F3F4F3 | `dark-secondary` #212629 |
+| border / input #E7E8E7 | `dark-border` #2B3135 |
+| foreground / primary #191D21 | `dark-foreground` #F2F4F3 (becomes the button fill; ink on it) |
+| muted-foreground #4B5055 | `dark-muted-foreground` #9AA1A5 |
+| ring #787D81 | `dark-ring` #8B9296 |
+| destructive #B42318 | `dark-destructive` #E8756B |
+| tint-sage / tint-mist | `dark-tint-sage` #1D241F / `dark-tint-mist` #14171A |
+| hero-period #8D9690 | `dark-hero-period` #7D877F |
+
+Contrast (computed): foreground on background 16.9:1; muted-foreground on
+background 7.1:1, on muted/card ≥6.4:1; ink on light primary button 16.9:1;
+destructive ≥6:1 — every pair clears AA, most AAA.
+
+Activation: a `.dark` class on `<html>` swaps every CSS variable; surfaces
+that hardcode light values (header glass, hero badge/orbits, selection) are
+overridden unlayered at the end of `src/index.css`. The production site never
+adds `.dark` — it remains a light-only portfolio by choice; the theme exists
+for Storybook's switcher and any future dark context. Same Do's and Don'ts
+apply; `color-scheme` flips to `dark` so native controls follow.
 
 ## Typography
 

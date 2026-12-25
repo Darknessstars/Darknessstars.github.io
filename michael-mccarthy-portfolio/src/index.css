@@ -21,6 +21,12 @@
      typography.label-eyebrow       → .eyebrow · label-badge → badge rules
      spacing.section-y              → .work-section padding-block clamp(5.5rem,11vw,10rem)
 
+   Dark theme: a .dark block below redefines every var above (Quiet Ink
+   inverted, hue-faithful; spec in DESIGN.md → Colors → Dark theme).
+   Surfaces that hardcode light values get unlayered .dark overrides at
+   the end of this file. The site never adds .dark itself — Storybook's
+   theme switcher exercises it.
+
    If you change a value here, change DESIGN.md in the same commit and re-lint:
      npx -y -p @google/design.md designmd lint DESIGN.md
 */
@@ -114,6 +120,53 @@
   --sidebar-accent-foreground: #191d21;
   --sidebar-border: #e7e8e7;
   --sidebar-ring: #787d81;
+}
+
+/*
+   Dark theme — Quiet Ink inverted within its own hue family:
+   paper → deep cool-neutral ink, ink → warm-white light. Same structure,
+   same rules (one action color, sage as the only chromatic whisper).
+   Spec: DESIGN.md → Colors → Dark theme. Activated by a `.dark` class
+   on <html>; component-level surfaces that hardcode light values are
+   overridden at the bottom of this file.
+*/
+.dark {
+  color-scheme: dark;
+  --background: #101315;
+  --foreground: #f2f4f3;
+  --card: #161a1d;
+  --card-foreground: #f2f4f3;
+  --popover: #161a1d;
+  --popover-foreground: #f2f4f3;
+  --primary: #f2f4f3;
+  --primary-foreground: #101315;
+  --secondary: #212629;
+  --secondary-foreground: #f2f4f3;
+  --muted: #1a1e21;
+  --muted-foreground: #9aa1a5;
+  --accent: #212629;
+  --accent-foreground: #f2f4f3;
+  --destructive: #e8756b;
+  --border: #2b3135;
+  --input: #2b3135;
+  --ring: #8b9296;
+  --chart-1: #f2f4f3;
+  --chart-2: #b8bdc0;
+  --chart-3: #8b9296;
+  --chart-4: #5f656a;
+  --chart-5: #3b4145;
+  /* dark equivalents of the shell tints — see DESIGN.md colors.dark-tint-* */
+  --tint-sage: #1d241f;
+  --tint-mist: #14171a;
+  --hero-period: #7d877f;
+  --sidebar: #1a1e21;
+  --sidebar-foreground: #f2f4f3;
+  --sidebar-primary: #f2f4f3;
+  --sidebar-primary-foreground: #101315;
+  --sidebar-accent: #212629;
+  --sidebar-accent-foreground: #f2f4f3;
+  --sidebar-border: #2b3135;
+  --sidebar-ring: #8b9296;
 }
 
 @layer base {
@@ -223,7 +276,7 @@
   place-items: center;
   border-radius: 0.55rem;
   background: var(--foreground);
-  color: white;
+  color: var(--background);
   font-size: 0.9rem;
 }
 
@@ -261,7 +314,7 @@
   border-radius: clamp(1.75rem, 5vw, 3.5rem);
   background:
     radial-gradient(ellipse at 50% 110%, var(--tint-sage) 0%, transparent 58%),
-    linear-gradient(160deg, var(--tint-mist) 0%, #ffffff 68%);
+    linear-gradient(160deg, var(--tint-mist) 0%, var(--background) 68%);
   text-align: center;
 }
 
@@ -573,7 +626,7 @@
   border-radius: var(--radius-3xl);
   background:
     radial-gradient(ellipse at 50% 120%, var(--tint-sage) 0%, transparent 60%),
-    linear-gradient(160deg, var(--tint-mist) 0%, #ffffff 74%);
+    linear-gradient(160deg, var(--tint-mist) 0%, var(--background) 74%);
   text-align: center;
 }
 
@@ -1091,4 +1144,29 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/*
+   Dark-theme overrides for surfaces that hardcode light values
+   (unlayered, so they win over the @layer base rules above).
+   In light mode these never match — zero effect on the shipped site.
+*/
+.dark ::selection {
+  background: #333a3e;
+  color: var(--foreground);
+}
+
+.dark .site-header {
+  border-color: rgb(43 49 53 / 75%);
+  background: rgb(16 19 21 / 88%);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 45%);
+}
+
+.dark .hero-badge {
+  border-color: #3a4044;
+  background: rgb(22 26 29 / 74%);
+}
+
+.dark .hero-orbit {
+  border-color: rgb(242 244 243 / 5%);
 }
