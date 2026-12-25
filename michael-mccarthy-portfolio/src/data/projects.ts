@@ -55,6 +55,149 @@ const image = (
 
 export const projects: Project[] = [
   {
+    slug: "quiet-ink-design-system",
+    title: "Quiet Ink - A Design System Built With AI",
+    cardTitle: "Quiet Ink: A Design System Built With AI",
+    category: "Design system",
+    client: "Self-initiated",
+    summary: "The system behind this portfolio - and the AI-assisted workflow that keeps it honest.",
+    cardSummary:
+      "How a documented design system changes what AI can be trusted with - built on this site, verified on this site.",
+    role: "Designer & front-end builder",
+    projectType: "Website + design system",
+    goal: "Build and ship this portfolio with an AI collaborator doing real work in it - and find, in practice, where AI-assisted design work can be trusted and where it cannot.",
+    overview: [
+      "This site is its own case study. Quiet Ink - the near-black-on-paper design system behind it - was designed and built with an AI collaborator writing most of the code, while judgment, taste, and final verification stayed with me. Every claim on this page can be checked by opening the site, its Storybook, or its repository.",
+      "The point is not that AI wrote a website. It is that a documented, atomic design system changes what AI can be trusted with: a structured hierarchy tells the model which values, primitives, and patterns are allowed - and the same structure makes its mistakes visible fast enough to matter.",
+    ],
+    cover: image(
+      "quiet-ink",
+      "cover-quiet-ink.png",
+      "The portfolio's case-study page and a panel of design-token swatches floating on a graphite canvas",
+      "Quiet Ink", { width: 850, height: 400 }
+    ),
+    originalUrl: "https://mikedmccarthy.com",
+    phases: [
+      {
+        id: "align",
+        label: "Align",
+        title: "Decide the contract before anyone generates",
+        paragraphs: [
+          "Most AI-assisted workflows start at the prompt. The quality of the result is set earlier than that - in the conversation before it: which sources are real, what counts as done, what may be changed and what may only be reviewed. On this project that pre-flight was a standing step. An exploratory question got an answer, never an edit; edits happened only after the approach was agreed.",
+          "The same rule applied to the system itself. Before any screen was built, the design decisions were written down: a DESIGN.md document holding the palette, the type scale, spacing, shape, motion, and a section of explicit rules for design agents - what they may choose, and what they may not.",
+        ],
+        bullets: [
+          "One document defines every value once; nothing is allowed to change a value anywhere else.",
+          "Agent rules encode judgment - when a token is used - not just which tokens exist.",
+          "Scope, sources, and acceptance criteria agreed before generation starts.",
+        ],
+      },
+      {
+        id: "system",
+        label: "System",
+        title: "An atomic system as the constraint on generation",
+        paragraphs: [
+          "An unstructured brief forces a model to guess layout, styling, and naming on every request - and it will guess differently each time. The atomic structure removes most of the guessing: color, spacing, radius, and state tokens define what values exist; a small set of primitives defines what building blocks exist; the rules document defines when each is allowed. Generation happens inside that space.",
+          "This maps onto a distinction worth stating plainly: tokens are values, doctrine is judgment. The CSS custom properties (111 of them, all derived from the document) say what the colors and spaces are. The rules section says when the error red is allowed, why focus rings are never used as text color, and why dark mode inverts inside the same hue family. A model that reads both produces output that matches the system instead of approximating it.",
+          "The layering also pays an efficiency tax bill. Because buttons, cards, and dialogs already exist as tested primitives, new screens are composed rather than re-invented - a request like “add an error state to this flow” touches a shared component once instead of regenerating similar markup on every page.",
+        ],
+        blocks: [
+          {
+            title: "The system in the open",
+            paragraphs: [
+              "The design tokens are published inside Storybook as a live documentation page, read from the running stylesheet rather than copied into a doc - so the reference cannot drift from the implementation.",
+            ],
+            images: [
+              image(
+  "quiet-ink",
+  "storybook-tokens.png",
+                "Storybook documentation page listing the Quiet Ink color tokens with hex values and usage notes, read live from the stylesheet",
+                "Design tokens, documented live", { width: 1888, height: 1188 }
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "flow",
+        label: "Workflow",
+        title: "The adjusted flow: align, delegate, verify, document",
+        paragraphs: [
+          "Working this way changed my UX flow in one specific way: I stopped reviewing outputs and started auditing systems. The sequence below ran on every change to this site, from a button variant to a full case study.",
+          "The division of labor was explicit. I prompted in the system's own language - “compose this from the existing primitives”, “use the defined focus treatment” - and kept the design surface: the Figma side of the work was mine, the code side was the AI's. Every change arrived as a diff, reviewed in GitHub before merge; the history is the audit trail. And when a change revealed a gap in the document - a missing token, an unstated rule - the document was updated in the same commit as the code, because an agent copies whatever the docs say, true or not.",
+        ],
+        blocks: [
+          {
+            title: "The loop that actually ran",
+            paragraphs: [
+              "Two stages are the ones most “AI workflow” summaries skip, and they are where quality is set: the scope agreement before generation, and the rendered-page verification after it.",
+            ],
+            images: [
+              image(
+  "quiet-ink",
+  "flow-diagram.png",
+                "Eight-stage loop: Align, Doctrine, Tokens, Atoms, Story gate, Pages, Verify, Update docs, feeding back to Align",
+                "The flow every change on this site went through", { width: 1600, height: 900 }
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "limits",
+        label: "Limits",
+        title: "Where AI fell short: the checks pass, and the output is still wrong",
+        paragraphs: [
+          "The clearest lesson came from an unglamorous task: placing screenshots into the case study. AI was genuinely useful as a structural scaffold - mapping which frame belonged in which section, slicing exports, wiring captions. Then it shipped three kinds of wrong that no check caught: a full-page frame placed as if it were a component frame, two screenshots of the same screen presented as different features, and - the instructive one - a one-pixel border.",
+          "A light hairline was baked into every exported screenshot. When I asked for a check, the model tested for a white edge (pixels at 250 or above), got a clean result, and reported it honestly. The line was #BDC3CB - just under the threshold, because the check encoded what the checker believed about borders instead of what was actually on screen. A human saw it in one glance.",
+          "That is the general shape of the limit. AI verifies against the criteria it believed; a human notices when the criteria themselves are wrong. Checks can be automated; the question “are the checks the right ones?” cannot be. As a sequencing problem - which step belongs where, what an error state implies three screens later - the model can frame the problem well and still not own the answer.",
+        ],
+        blocks: [
+          {
+            title: "What shipped after the human pass",
+            paragraphs: [
+              "After the review loop: consistent framing on the brand canvas, no duplicate screens, and a single-pixel-perfect edge - verified the slow way, by looking at the rendered page.",
+            ],
+            images: [
+              image(
+  "quiet-ink",
+  "case-figures.png",
+                "The AgilLink case study page rendering figures as screenshots matted on the brand-navy canvas",
+                "Case-study figures after human verification", { width: 1888, height: 1188 }
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "results",
+        label: "Results",
+        title: "What held up, what I would change",
+        paragraphs: [
+          "As of writing: 111 design tokens defined once, eleven shared primitives, ten story files driving 43 render tests that run against the real stylesheet, and a deploy pipeline where the last gate is a human reading the diff. A single token added for figure framing (one line, plus its document entry in the same commit) restyled every image window across every case study - the argument for “values in one place” told as a ten-line diff.",
+          "The tradeoffs are real and I hit two of them. Verification suites make over-fragmentation cheap to survive but not free: too many micro-atoms and every change becomes a meeting of diffs. And stale documentation is not a cosmetic problem in this setup - agents copy outdated rules faithfully, which is why the rule became “docs change in the same commit or the change is incomplete.” This is also why the ecosystem is converging on the same idea from different directions: token-and-context starters like democrito, design systems exposed to agents over MCP servers, and Brad Frost's own recent writing on keeping atomic systems as the substrate AI builds on.",
+          "What I would change: start the perceptual QA pass earlier - the human looking at rendered output belongs in the loop from day one, not as a rescue; and write acceptance criteria down at scope time instead of holding them in my head, because “does this pass the checks?” is only as good as the checks.",
+        ],
+        blocks: [
+          {
+            title: "The public surface",
+            paragraphs: [
+              "The cards below are rendered by the same system the case study describes - the constraint and the proof are the same artifact.",
+            ],
+            images: [
+              image(
+  "quiet-ink",
+  "home-cards.png",
+                "The portfolio home page rendering dark-themed case-study cards built from the Quiet Ink primitives",
+                "Home grid, composed entirely from the system", { width: 1888, height: 1188 }
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: "agillink-vendor-center",
     title: "AgilLink Vendor Center",
     cardTitle: "AgilLink Vendor Center",
