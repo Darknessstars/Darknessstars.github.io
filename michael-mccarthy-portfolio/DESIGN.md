@@ -270,7 +270,7 @@ with a 180ms ease. The sticky header is the only real shadow surface:
 `backdrop-filter: blur(16px)`, `rgba(255,255,255,0.9)` fill, `0 8px 32px rgba(25,29,33,0.06)`.
 Hero and Contact shells carry faint 1px orbit circles
 (`border: 1px solid rgba(25,29,33,0.04)`, 50% width) bleeding off-edge for depth
-without shadow. Motion: image zoom `scale(1.035)` over 500ms
+without shadow. Motion: image zoom `scale(1.05)` over 500ms
 `cubic-bezier(.2,.7,.2,1)`; card arrows translate 2px up-right on hover.
 
 ## Shapes
@@ -278,8 +278,11 @@ without shadow. Motion: image zoom `scale(1.035)` over 500ms
 The base radius is `0.75rem` (Tailwind `--radius`), and derived scales come from
 it: `md` = ×0.8 (12px), `card` = ×1.4 (17px, cards and image plates), and shell
 panels use the `--radius-3xl` tier, hero up to `clamp(1.75rem, 5vw, 3.5rem)`.
-Anything that is a control (buttons, badges, arrows) is a true pill/circle
-(`9999px`). Sharp corners appear only inside project screenshots.
+Case-study figure windows (cover + inline gallery images, full column width at
+natural aspect, no letterboxing) share one fluid token, `--radius-figure` =
+`clamp(1rem, 3vw, 1.75rem)`. Anything that is a control (buttons, badges,
+arrows) is a true pill/circle (`9999px`). Sharp corners appear only inside
+project screenshots.
 
 ## Components
 

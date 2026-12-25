@@ -37,8 +37,21 @@ function TextBlock({ block }: { block: ProjectBlock }) {
       {block.images && (
         <div className="case-gallery">
           {block.images.map((item) => (
-            <figure key={item.src}>
-              <img alt={item.alt} loading="lazy" src={item.src} />
+            <figure
+              className={
+                item.width && item.height && item.height > item.width * 1.25
+                  ? "is-portrait"
+                  : undefined
+              }
+              key={item.src}
+            >
+              <img
+                alt={item.alt}
+                height={item.height}
+                loading="lazy"
+                src={item.src}
+                width={item.width}
+              />
               <figcaption>{item.caption}</figcaption>
             </figure>
           ))}
@@ -79,7 +92,12 @@ function CaseStudyPage({ project }: { project: Project }) {
         </header>
 
         <figure className="case-cover">
-          <img alt={project.cover.alt} src={project.cover.src} />
+          <img
+            alt={project.cover.alt}
+            height={project.cover.height}
+            src={project.cover.src}
+            width={project.cover.width}
+          />
           <figcaption>{project.cover.caption}</figcaption>
         </figure>
 
@@ -193,18 +211,20 @@ function CaseStudyPage({ project }: { project: Project }) {
             <ArrowRight data-icon="inline-end" aria-hidden="true" />
           </ButtonLink>
         </nav>
-        <p className="original-link">
-          <ButtonLink
-            href={project.originalUrl}
-            rel="noreferrer"
-            target="_blank"
-            variant="link"
-            size="sm"
-          >
-            View the original case study
-            <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
-          </ButtonLink>
-        </p>
+        {project.originalUrl && (
+          <p className="original-link">
+            <ButtonLink
+              href={project.originalUrl}
+              rel="noreferrer"
+              target="_blank"
+              variant="link"
+              size="sm"
+            >
+              View the original case study
+              <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
+            </ButtonLink>
+          </p>
+        )}
       </main>
       <SiteFooter />
     </div>

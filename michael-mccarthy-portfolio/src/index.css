@@ -79,6 +79,8 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  /* Case-study figure windows (cover + gallery) — fluid, single source */
+  --radius-figure: clamp(1rem, 3vw, 1.75rem);
 }
 
 :root {
@@ -473,7 +475,7 @@
 }
 
 .project-card-link:hover .project-image {
-  transform: scale(1.035);
+  transform: scale(1.05);
 }
 
 .project-arrow {
@@ -741,12 +743,11 @@
 }
 
 .case-cover img {
+  display: block;
   width: 100%;
-  max-height: 720px;
-  aspect-ratio: 1.7;
-  border-radius: clamp(1rem, 3vw, 2rem);
+  height: auto;
+  border-radius: var(--radius-figure);
   background: var(--muted);
-  object-fit: cover;
 }
 
 .case-cover figcaption,
@@ -930,9 +931,8 @@
 
 .case-gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+  gap: clamp(2.25rem, 4vw, 3rem);
+  margin-top: 2rem;
 }
 
 .case-gallery figure {
@@ -941,12 +941,21 @@
 }
 
 .case-gallery img {
+  display: block;
   width: 100%;
-  max-height: 640px;
-  border: 1px solid var(--border);
-  border-radius: 0.9rem;
+  height: auto;
+  border-radius: var(--radius-figure);
   background: var(--muted);
-  object-fit: contain;
+}
+
+/* Tall dialogs read as centered, reading-width figures */
+.case-gallery .is-portrait img {
+  width: min(100%, 30rem);
+  margin-inline: auto;
+}
+
+.case-gallery .is-portrait figcaption {
+  text-align: center;
 }
 
 .next-project {
@@ -1094,11 +1103,6 @@
 
   .case-hero h1 {
     font-size: clamp(3rem, 12vw, 5.5rem);
-  }
-
-  .case-cover img {
-    aspect-ratio: 1.2;
-    border-radius: 1rem;
   }
 
   .project-overview {

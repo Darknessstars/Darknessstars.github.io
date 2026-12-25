@@ -2,6 +2,8 @@ export type ProjectImage = {
   src: string
   alt: string
   caption: string
+  width?: number
+  height?: number
 }
 
 export type ProjectBlock = {
@@ -42,14 +44,218 @@ const image = (
   folder: string,
   filename: string,
   alt: string,
-  caption: string
+  caption: string,
+  size?: { width: number; height: number }
 ): ProjectImage => ({
   src: `/portfolio/images/${folder}/${filename}`,
   alt,
   caption,
+  ...(size ? { width: size.width, height: size.height } : {}),
 })
 
 export const projects: Project[] = [
+  {
+    slug: "agillink-vendor-center",
+    title: "AgilLink Vendor Center",
+    cardTitle: "AgilLink Vendor Center",
+    category: "Accounting platform",
+    client: "AgilLink",
+    summary: "A clearer way to create, manage, and pay the vendors behind a business.",
+    cardSummary:
+      "A redesigned vendor experience — creation, bulk import, payment methods, and settings — for a small-business accounting platform.",
+    role: "User experience designer",
+    projectType: "Web application",
+    goal: "Redesign vendor management so bookkeeping teams and business owners can add vendors, connect payment methods, and get paid tasks done without leaving context or calling for support.",
+    overview: [
+      "AgilLink provides outsourced accounting and bookkeeping for growing businesses, with a client platform built on top of QuickBooks. Vendors sit at the center of that work: every bill, payment run, and reconciliation touches them.",
+      "The redesign covered the full vendor lifecycle — browsing and reviewing vendors, creating and importing them in bulk, attaching ACH, wire, and Bill Pay payment methods, and the settings that control how vendor payments are recorded.",
+    ],
+    cover: image(
+      "vendor-redesign",
+      "cover-vendor-redesign.png",
+      "The vendors list with an Add a payment method panel, and an Add international wire dialog floating in front",
+      "Vendor Center", { width: 850, height: 400 }
+    ),
+    originalUrl: "",
+    phases: [
+      {
+        id: "discover",
+        label: "Discover",
+        title: "Understand how vendor work actually happens",
+        paragraphs: [
+          "Vendor management touched every team — bookkeepers setting up a client's books, support agents unblocking a payment, owners trying to pay a supplier. Discovery mapped where each of them got stuck.",
+          "Most friction clustered around the moments between the happy paths: a vendor created in a hurry with missing details, a bulk import that failed with no clear reason, a wire payment blocked by an incomplete form.",
+        ],
+        bullets: [
+          "Creating a vendor meant leaving the task you were working on and filling a long form.",
+          "Payment methods — ACH, domestic and international wires — each had different required details that users learned only after errors.",
+          "Onboarding a client's full vendor list was slow, and failures in bulk uploads were hard to diagnose.",
+          "Destructive actions like deleting a vendor carried real risk in a live ledger.",
+        ],
+      },
+      {
+        id: "define",
+        label: "Define",
+        title: "Keep people in context, and make states explicit",
+        paragraphs: [
+          "The direction: every vendor task should be completable without losing your place, and every system state — empty, loading, error, success — should tell you exactly what happened and what to do next.",
+        ],
+        bullets: [
+          "Create and edit vendors from a side sheet, in context.",
+          "Design every payment method flow around its real required fields.",
+          "Give bulk import real feedback: progress, results, and recoverable errors.",
+          "Treat banks as reusable records — matched by SWIFT autocomplete, editable from any payment.",
+          "Surface settings — deposit recording, default accounts — where vendors are managed.",
+        ],
+      },
+      {
+        id: "develop",
+        label: "Develop",
+        title: "Design the flows, one state at a time",
+        paragraphs: [
+          "The work moved flow by flow — add, import, pay, correct — and each flow was designed through every state it could visit, not just its default screen.",
+        ],
+        blocks: [
+          {
+            title: "Creating vendors without leaving the page",
+            paragraphs: [
+              "Vendor creation moved into a side sheet: one short form, inline validation, and a clear error state — with the vendor list staying visible behind it.",
+            ],
+            images: [
+              image(
+                "vendor-redesign",
+                "add-vendor.png",
+                "Add vendor side panel with an inline validation error on the required name field",
+                "Add vendor, with inline validation", { width: 1250, height: 782 }
+              ),
+              image(
+                "vendor-redesign",
+                "vendor-grid-empty.png",
+                "Vendor list empty state before any vendors exist, with a single add-vendor call to action",
+                "Empty state", { width: 1250, height: 782 }
+              ),
+            ],
+          },
+          {
+            title: "Bulk import with honest feedback",
+            paragraphs: [
+              "Importing a client's existing vendor list runs as a visible background task — uploading, success, error, and per-row results each got their own notification design so failures become to-do lists instead of dead ends.",
+            ],
+            images: [
+              image(
+                "vendor-redesign",
+                "import-vendors.png",
+                "Import vendors panel with an uploaded spreadsheet showing progress beside the vendor list",
+                "Import in progress", { width: 1250, height: 783 }
+              ),
+              image(
+                "vendor-redesign",
+                "import-results.png",
+                "Vendor update results dialog summarizing rows updated and inserted per file part",
+                "Per-row results", { width: 1250, height: 783 }
+              ),
+            ],
+          },
+          {
+            title: "Payment methods shaped by their real requirements",
+            paragraphs: [
+              "ACH, domestic wire, and international wire each carry different required information — routing details, correspondent banks, SWIFT codes. Each flow was laid out around its own fields, with an editable payment list once configured.",
+            ],
+            images: [
+              image(
+                "vendor-redesign",
+                "add-payment-method.png",
+                "Add payment method options for ACH and wire transfers",
+                "Add a payment method", { width: 1250, height: 787 }
+              ),
+              image(
+                "vendor-redesign",
+                "add-wire-international.png",
+                "International wire form mid-entry: SWIFT autocomplete suggesting banks, account fields, and default currency",
+                "International wire details", { width: 900, height: 1504 }
+              ),
+            ],
+          },
+        ],
+      },
+      {
+        id: "deliver",
+        label: "Deliver",
+        title: "One vendor record, everything in its place",
+        paragraphs: [
+          "The delivered design brings the flows together in a vendor record with clear tabs — overview, transactions, settings — plus the safety rails: contacts you can add over time, bank records that stay editable, and settings that explain themselves.",
+        ],
+        blocks: [
+          {
+            title: "The vendor record",
+            paragraphs: [
+              "Overview shows what a vendor is and how it is being paid. Transactions shows the money trail. Settings holds the controls that change how vendor payments behave — automatically recording deposits, default ledger accounts, and sign-in details.",
+            ],
+            images: [
+              image(
+                "vendor-redesign",
+                "vendor-details.png",
+                "Vendor record with basic info, contact and 1099 details beside the Overview tab showing payment methods and vendor contacts",
+                "The vendor record and its Overview tab", { width: 1250, height: 1161 }
+              ),
+              image(
+                "vendor-redesign",
+                "settings-deposits.png",
+                "Vendor settings for automatically recording deposits",
+                "Deposit settings", { width: 1250, height: 1278 }
+              ),
+            ],
+          },
+          {
+            title: "The people behind the vendor",
+            paragraphs: [
+              "Every vendor grows a contact list over time — the person who approves invoices, the one who chases payments. Contacts start from an explicit empty state, are added with a short modal form, and stay editable afterward.",
+            ],
+            images: [
+              image(
+                "vendor-redesign",
+                "add-contact.png",
+                "Add vendor contact modal over the vendor record, with name, role, phone, email, and note fields",
+                "Add a contact", { width: 1250, height: 782 }
+              ),
+              image(
+                "vendor-redesign",
+                "contact-table.png",
+                "Vendor contacts table with a saved contact row beside the add-contact form",
+                "A saved contact, editable", { width: 1250, height: 782 }
+              ),
+            ],
+          },
+          {
+            title: "Bank details that stay fixable",
+            paragraphs: [
+              "International wires resolve banks by SWIFT code — typing a few characters matches against known banks, and an unmatched code opens an add-a-bank form instead of a dead end. Every saved bank stays editable from the payment it is attached to, because codes get typed wrong.",
+            ],
+            images: [
+              image(
+                "vendor-redesign",
+                "domestic-wire.png",
+                "Domestic wire form with account, routing, and intermediary bank fields",
+                "Domestic wire details", { width: 900, height: 2008 }
+              ),
+              image(
+                "vendor-redesign",
+                "add-bank.png",
+                "Add a bank form opened from an unrecognized SWIFT code, with fields for code, name, address, and country",
+                "Unmatched code, add a bank", { width: 900, height: 1498 }
+              ),
+              image(
+                "vendor-redesign",
+                "edit-bank.png",
+                "Edit bank form prefilled with a saved bank's details",
+                "Correcting a saved bank", { width: 900, height: 1498 }
+              ),
+            ],
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "ipayment",
     title: "iAccess",
@@ -70,8 +276,7 @@ export const projects: Project[] = [
       "ipayment",
       "cover-ipayment.png",
       "iAccess customer portal interface",
-      "iAccess portal"
-    ),
+      "iAccess portal", { width: 850, height: 400 }),
     originalUrl: "https://cargocollective.com/mikedmccarthy/iPayment-Inc",
     phases: [
       {
@@ -109,14 +314,12 @@ export const projects: Project[] = [
                 "ipayment",
                 "Group-582x_1250.png",
                 "iPayment content audit artifact",
-                "Content audit"
-              ),
+                "Content audit", { width: 1250, height: 850 }),
               image(
                 "ipayment",
                 "Group-2652x_1250.png",
                 "iPayment account management workflow",
-                "Workflow mapping"
-              ),
+                "Workflow mapping", { width: 1250, height: 1001 }),
             ],
           },
         ],
@@ -154,14 +357,12 @@ export const projects: Project[] = [
                 "ipayment",
                 "Web-1366--22x_1250.png",
                 "iAccess portal interface",
-                "Portal interface"
-              ),
+                "Portal interface", { width: 1250, height: 786 }),
               image(
                 "ipayment",
                 "Group-2662x_1250.png",
                 "iAccess navigation design",
-                "Navigation design"
-              ),
+                "Navigation design", { width: 1250, height: 623 }),
             ],
           },
         ],
@@ -182,14 +383,12 @@ export const projects: Project[] = [
                 "ipayment",
                 "Group-2692x_1250.png",
                 "iAccess sales reporting screen",
-                "Sales reporting"
-              ),
+                "Sales reporting", { width: 1250, height: 863 }),
               image(
                 "ipayment",
                 "Group-1192x_1250.png",
                 "iAccess report editor",
-                "Report editor"
-              ),
+                "Report editor", { width: 1250, height: 861 }),
             ],
           },
         ],
@@ -217,8 +416,7 @@ export const projects: Project[] = [
       "mobile",
       "cover-mobile.png",
       "Guitar Center Mobile shopping experience",
-      "Guitar Center Mobile"
-    ),
+      "Guitar Center Mobile", { width: 850, height: 400 }),
     originalUrl:
       "https://cargocollective.com/mikedmccarthy/Guitar-Center-Mobile",
     phases: [
@@ -241,8 +439,7 @@ export const projects: Project[] = [
                 "mobile",
                 "Group-2582x_1250.png",
                 "Music shopper persona profiles",
-                "Music shopper personas"
-              ),
+                "Music shopper personas", { width: 1250, height: 1074 }),
             ],
           },
         ],
@@ -280,8 +477,7 @@ export const projects: Project[] = [
                 "mobile",
                 "Group-2572x_1250.png",
                 "Guitar Center Mobile checkout concept",
-                "Mobile checkout concepts"
-              ),
+                "Mobile checkout concepts", { width: 1250, height: 755 }),
             ],
           },
         ],
@@ -302,14 +498,12 @@ export const projects: Project[] = [
                 "mobile",
                 "Group-2592x_8_1250.png",
                 "Guitar Center mobile checkout screens",
-                "Checkout screens"
-              ),
+                "Checkout screens", { width: 1250, height: 1160 }),
               image(
                 "mobile",
                 "Group-2562x_1250.png",
                 "Guitar Center mobile final design screens",
-                "Final design"
-              ),
+                "Final design", { width: 1250, height: 2352 }),
             ],
           },
         ],
@@ -336,8 +530,7 @@ export const projects: Project[] = [
       "mpos",
       "cover-mpos.png",
       "Guitar Center mPOS tablet experience",
-      "Guitar Center mPOS"
-    ),
+      "Guitar Center mPOS", { width: 850, height: 400 }),
     originalUrl: "https://cargocollective.com/mikedmccarthy/Guitar-Center-mPOS",
     phases: [
       {
@@ -356,14 +549,12 @@ export const projects: Project[] = [
                 "mpos",
                 "Group-2302x_14_1250.png",
                 "Guitar Center point-of-sale checkout screen",
-                "Point-of-sale checkout"
-              ),
+                "Point-of-sale checkout", { width: 1250, height: 997 }),
               image(
                 "mpos",
                 "Group-2602x_1250.png",
                 "Guitar Center sales associate persona",
-                "Sales associate persona"
-              ),
+                "Sales associate persona", { width: 1250, height: 600 }),
             ],
           },
         ],
@@ -398,14 +589,12 @@ export const projects: Project[] = [
                 "mpos",
                 "Group-2292x_1250.png",
                 "Guitar Center mPOS design process flow",
-                "Design process"
-              ),
+                "Design process", { width: 1250, height: 418 }),
               image(
                 "mpos",
                 "Group-2612x_1250.png",
                 "Guitar Center mPOS navigation flow",
-                "Navigation flow"
-              ),
+                "Navigation flow", { width: 1250, height: 600 }),
             ],
           },
         ],
@@ -426,20 +615,17 @@ export const projects: Project[] = [
                 "mpos",
                 "Group-2192x_1250.png",
                 "Guitar Center mPOS sign-in workflow",
-                "Sign-in workflow"
-              ),
+                "Sign-in workflow", { width: 1250, height: 997 }),
               image(
                 "mpos",
                 "Group-2172x_1250.png",
                 "Guitar Center mPOS shopping cart",
-                "Shopping cart"
-              ),
+                "Shopping cart", { width: 1250, height: 997 }),
               image(
                 "mpos",
                 "Group-2202x_1250.png",
                 "Guitar Center mPOS payment selection",
-                "Payment selection"
-              ),
+                "Payment selection", { width: 1250, height: 997 }),
             ],
           },
         ],
@@ -466,8 +652,7 @@ export const projects: Project[] = [
       "cydcor-erp",
       "cover-cydcor-erp.png",
       "Cydcor Office Manager contact grid",
-      "Office Manager"
-    ),
+      "Office Manager", { width: 200, height: 134 }),
     originalUrl:
       "https://cargocollective.com/mikedmccarthy/Cydcor-ERP-Contact-Manager",
     phases: [
@@ -487,14 +672,12 @@ export const projects: Project[] = [
                 "cydcor-erp",
                 "persona-OM_20_1047.png",
                 "Office Manager persona research",
-                "Persona research"
-              ),
+                "Persona research", { width: 1047, height: 326 }),
               image(
                 "cydcor-erp",
                 "agent-flow_786.png",
                 "Cydcor agent lifecycle workflow",
-                "Agent lifecycle"
-              ),
+                "Agent lifecycle", { width: 786, height: 286 }),
             ],
           },
         ],
@@ -515,14 +698,12 @@ export const projects: Project[] = [
                 "cydcor-erp",
                 "wb-1_1250.png",
                 "Cydcor ERP whiteboard design session",
-                "Whiteboard design session"
-              ),
+                "Whiteboard design session", { width: 1250, height: 792 }),
               image(
                 "cydcor-erp",
                 "wb-2_1250.png",
                 "Cydcor ERP process mapping wall",
-                "Process mapping"
-              ),
+                "Process mapping", { width: 1250, height: 792 }),
             ],
           },
         ],
@@ -543,20 +724,17 @@ export const projects: Project[] = [
                 "cydcor-erp",
                 "1-OM---Grid-View-_1250.png",
                 "Cydcor Office Manager grid view",
-                "Grid view"
-              ),
+                "Grid view", { width: 1250, height: 785 }),
               image(
                 "cydcor-erp",
                 "2-OM---Transfer-Agent-View-_1250.png",
                 "Cydcor Office Manager transfer agent view",
-                "Transfer agent"
-              ),
+                "Transfer agent", { width: 1250, height: 785 }),
               image(
                 "cydcor-erp",
                 "5-OM---Pending-Approval-_1250.png",
                 "Cydcor Office Manager pending approval view",
-                "Pending approval"
-              ),
+                "Pending approval", { width: 1250, height: 785 }),
             ],
           },
         ],
@@ -576,20 +754,17 @@ export const projects: Project[] = [
                 "cydcor-erp",
                 "10-OM---Grid---Pending-Approval-Overlay_1250.png",
                 "Cydcor Office Manager pending approval dialog",
-                "Pending approval dialog"
-              ),
+                "Pending approval dialog", { width: 1250, height: 785 }),
               image(
                 "cydcor-erp",
                 "13-OM---Grid---All--done-copy_1250.png",
                 "Cydcor Office Manager completed confirmation",
-                "Completion confirmation"
-              ),
+                "Completion confirmation", { width: 1250, height: 785 }),
               image(
                 "cydcor-erp",
                 "1-Finail-set_1000.png",
                 "Cydcor ERP final transaction grid",
-                "Transaction grid"
-              ),
+                "Transaction grid", { width: 1000, height: 600 }),
             ],
           },
         ],
@@ -616,8 +791,7 @@ export const projects: Project[] = [
       "cydcor-recruiting",
       "cover-cydcor-recruiting.png",
       "Cydcor Recruiting Manager job posting dashboard",
-      "Recruiting Manager"
-    ),
+      "Recruiting Manager", { width: 200, height: 134 }),
     originalUrl:
       "https://cargocollective.com/mikedmccarthy/Cydcor-Recruiting-Manager",
     phases: [
@@ -642,8 +816,7 @@ export const projects: Project[] = [
                 "cydcor-recruiting",
                 "RM-Job-Posting_2_1250.png",
                 "Cydcor Recruiting job posting process flow",
-                "Job posting process"
-              ),
+                "Job posting process", { width: 1250, height: 391 }),
             ],
           },
         ],
@@ -677,14 +850,12 @@ export const projects: Project[] = [
                 "cydcor-recruiting",
                 "whiteboard_1250.jpg",
                 "Cydcor Recruiting whiteboard wireframes",
-                "Whiteboard wireframes"
-              ),
+                "Whiteboard wireframes", { width: 1250, height: 703 }),
               image(
                 "cydcor-recruiting",
                 "postings-active_1250.png",
                 "Cydcor Recruiting annotated job posting screens",
-                "Job posting explorations"
-              ),
+                "Job posting explorations", { width: 1250, height: 759 }),
             ],
           },
         ],
@@ -704,20 +875,17 @@ export const projects: Project[] = [
                 "cydcor-recruiting",
                 "1-jp_1250.png",
                 "Cydcor Recruiting job posting dashboard",
-                "Job posting dashboard"
-              ),
+                "Job posting dashboard", { width: 1250, height: 647 }),
               image(
                 "cydcor-recruiting",
                 "2-jp_1250.png",
                 "Cydcor Recruiting create job posting dialog",
-                "Create a job posting"
-              ),
+                "Create a job posting", { width: 1250, height: 647 }),
               image(
                 "cydcor-recruiting",
                 "4-jp_1250.png",
                 "Cydcor Recruiting job description dashboard",
-                "Job description dashboard"
-              ),
+                "Job description dashboard", { width: 1250, height: 647 }),
             ],
           },
         ],
