@@ -8,6 +8,23 @@
       content="Michael McCarthy's user experience design portfolio, featuring iPayment, Guitar Center, and Cydcor case studies."
     />
     <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101315" />
+    <script>
+      // Follow the visitor's OS theme (spec: DESIGN.md → Colors → Dark theme).
+      // Runs before first paint so there is no light flash. Escape hatch:
+      // localStorage.setItem('mm-theme','light') pins the site to light.
+      try {
+        var mq = matchMedia('(prefers-color-scheme: dark)');
+        var pin = '';
+        try { pin = localStorage.getItem('mm-theme'); } catch (e) {} // pin optional; detection never depends on storage access
+        var apply = function () {
+          if (pin !== 'light')
+            document.documentElement.classList.toggle('dark', mq.matches);
+        };
+        apply();
+        mq.addEventListener('change', apply);
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

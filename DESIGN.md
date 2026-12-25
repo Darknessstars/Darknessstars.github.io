@@ -234,10 +234,13 @@ destructive ≥6:1 — every pair clears AA, most AAA.
 
 Activation: a `.dark` class on `<html>` swaps every CSS variable; surfaces
 that hardcode light values (header glass, hero badge/orbits, selection) are
-overridden unlayered at the end of `src/index.css`. The production site never
-adds `.dark` — it remains a light-only portfolio by choice; the theme exists
-for Storybook's switcher and any future dark context. Same Do's and Don'ts
-apply; `color-scheme` flips to `dark` so native controls follow.
+overridden unlayered at the end of `src/index.css`. The live site follows
+the visitor automatically: the app shell's head script adds `.dark` before
+first paint when the OS prefers `prefers-color-scheme: dark`, reacts to
+live OS changes, and never overrides an explicit pin — setting
+`localStorage.mm-theme = 'light'` forces light. Storybook's theme switcher
+toggles the same class. Same Do's and Don'ts apply; `color-scheme` flips
+to `dark` so native controls and browser UI (theme-color meta) follow.
 
 ## Typography
 

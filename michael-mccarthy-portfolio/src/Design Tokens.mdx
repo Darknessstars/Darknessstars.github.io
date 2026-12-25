@@ -41,9 +41,11 @@ Gradient shells (hero, contact) layer
 ## Dark theme
 
 Quiet Ink inverted within its own hue family — same structure, roles swapped.
-Defined once as a `.dark` variable block in `index.css`; the production site
-stays light-only by choice, this theme is exercised by the theme switcher
-above (and by the scoped container below — it is real `.dark`, live values).
+Defined once as a `.dark` variable block in `index.css`; the live site adds
+that class automatically for visitors whose OS prefers dark (the app shell's
+head script, with a `localStorage.mm-theme='light'` pin as escape hatch).
+Exercise it here with the theme switcher above (and the scoped container
+below — it is real `.dark`, live values).
 
 <div className="dark" style={{ background: 'var(--background)', color: 'var(--foreground)', borderRadius: '16px', padding: '24px', marginTop: '1rem', border: '1px solid var(--border)' }}>
 

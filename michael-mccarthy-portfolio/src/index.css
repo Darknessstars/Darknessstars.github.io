@@ -24,8 +24,10 @@
    Dark theme: a .dark block below redefines every var above (Quiet Ink
    inverted, hue-faithful; spec in DESIGN.md → Colors → Dark theme).
    Surfaces that hardcode light values get unlayered .dark overrides at
-   the end of this file. The site never adds .dark itself — Storybook's
-   theme switcher exercises it.
+   the end of this file. The app shell (index.html) adds .dark before
+   first paint when the visitor's OS prefers dark, live-follows changes,
+   and honors the localStorage 'mm-theme'='light' pin. Storybook's theme
+   switcher toggles the same class.
 
    If you change a value here, change DESIGN.md in the same commit and re-lint:
      npx -y -p @google/design.md designmd lint DESIGN.md
