@@ -123,16 +123,16 @@ export const projects: Project[] = [
             ],
             images: [
               image(
-                "vendor-redesign",
-                "add-vendor.png",
+  "vendor-redesign",
+  "add-vendor.png",
                 "Add vendor side panel with an inline validation error on the required name field",
-                "Add vendor, with inline validation", { width: 1250, height: 782 }
+                "Add vendor, with inline validation", { width: 1470, height: 1002 }
               ),
               image(
-                "vendor-redesign",
-                "vendor-grid-empty.png",
+  "vendor-redesign",
+  "vendor-grid-empty.png",
                 "Vendor list empty state before any vendors exist, with a single add-vendor call to action",
-                "Empty state", { width: 1250, height: 782 }
+                "Empty state", { width: 1470, height: 1002 }
               ),
             ],
           },
@@ -143,16 +143,16 @@ export const projects: Project[] = [
             ],
             images: [
               image(
-                "vendor-redesign",
-                "import-vendors.png",
+  "vendor-redesign",
+  "import-vendors.png",
                 "Import vendors panel with an uploaded spreadsheet showing progress beside the vendor list",
-                "Import in progress", { width: 1250, height: 783 }
+                "Import in progress", { width: 1470, height: 1003 }
               ),
               image(
-                "vendor-redesign",
-                "import-results.png",
+  "vendor-redesign",
+  "import-results.png",
                 "Vendor update results dialog summarizing rows updated and inserted per file part",
-                "Per-row results", { width: 1250, height: 783 }
+                "Per-row results", { width: 1470, height: 1003 }
               ),
             ],
           },
@@ -163,16 +163,16 @@ export const projects: Project[] = [
             ],
             images: [
               image(
-                "vendor-redesign",
-                "add-payment-method.png",
+  "vendor-redesign",
+  "add-payment-method.png",
                 "Add payment method options for ACH and wire transfers",
-                "Add a payment method", { width: 1250, height: 787 }
+                "Add a payment method", { width: 1470, height: 1007 }
               ),
               image(
-                "vendor-redesign",
-                "add-wire-international.png",
+  "vendor-redesign",
+  "add-wire-international.png",
                 "International wire form mid-entry: SWIFT autocomplete suggesting banks, account fields, and default currency",
-                "International wire details", { width: 900, height: 1504 }
+                "International wire details", { width: 1022, height: 1626 }
               ),
             ],
           },
@@ -193,16 +193,16 @@ export const projects: Project[] = [
             ],
             images: [
               image(
-                "vendor-redesign",
-                "vendor-details.png",
+  "vendor-redesign",
+  "vendor-details.png",
                 "Vendor record with basic info, contact and 1099 details beside the Overview tab showing payment methods and vendor contacts",
-                "The vendor record and its Overview tab", { width: 1250, height: 1161 }
+                "The vendor record and its Overview tab", { width: 1470, height: 1381 }
               ),
               image(
-                "vendor-redesign",
-                "settings-deposits.png",
+  "vendor-redesign",
+  "settings-deposits.png",
                 "Vendor settings for automatically recording deposits",
-                "Deposit settings", { width: 1250, height: 1278 }
+                "Deposit settings", { width: 1470, height: 1498 }
               ),
             ],
           },
@@ -213,16 +213,16 @@ export const projects: Project[] = [
             ],
             images: [
               image(
-                "vendor-redesign",
-                "add-contact.png",
+  "vendor-redesign",
+  "add-contact.png",
                 "Add vendor contact modal over the vendor record, with name, role, phone, email, and note fields",
-                "Add a contact", { width: 1250, height: 782 }
+                "Add a contact", { width: 1470, height: 1002 }
               ),
               image(
-                "vendor-redesign",
-                "contact-table.png",
+  "vendor-redesign",
+  "contact-table.png",
                 "Vendor contacts table with a saved contact row beside the add-contact form",
-                "A saved contact, editable", { width: 1250, height: 782 }
+                "A saved contact, editable", { width: 1470, height: 1002 }
               ),
             ],
           },
@@ -233,22 +233,22 @@ export const projects: Project[] = [
             ],
             images: [
               image(
-                "vendor-redesign",
-                "domestic-wire.png",
+  "vendor-redesign",
+  "domestic-wire.png",
                 "Domestic wire form with account, routing, and intermediary bank fields",
-                "Domestic wire details", { width: 900, height: 2008 }
+                "Domestic wire details", { width: 1022, height: 2130 }
               ),
               image(
-                "vendor-redesign",
-                "add-bank.png",
+  "vendor-redesign",
+  "add-bank.png",
                 "Add a bank form opened from an unrecognized SWIFT code, with fields for code, name, address, and country",
-                "Unmatched code, add a bank", { width: 900, height: 1498 }
+                "Unmatched code, add a bank", { width: 1022, height: 1620 }
               ),
               image(
-                "vendor-redesign",
-                "edit-bank.png",
+  "vendor-redesign",
+  "edit-bank.png",
                 "Edit bank form prefilled with a saved bank's details",
-                "Correcting a saved bank", { width: 900, height: 1498 }
+                "Correcting a saved bank", { width: 1022, height: 1620 }
               ),
             ],
           },
