@@ -43,6 +43,16 @@ jobs:
         run: npm run build
         working-directory: michael-mccarthy-portfolio
 
+      - name: Build Storybook
+        run: npm run build-storybook
+        working-directory: michael-mccarthy-portfolio
+
+      # Storybook is built with relative asset paths, so it can be served
+      # from any subfolder; share it at /storybook/ on the same Pages site.
+      - name: Bundle Storybook into site
+        run: cp -r storybook-static dist/storybook
+        working-directory: michael-mccarthy-portfolio
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
